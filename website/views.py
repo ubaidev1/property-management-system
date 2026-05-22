@@ -30,8 +30,8 @@ class HomeView(TemplateView):
         config = WebsiteConfig.objects.first()
         if not config:
             config = WebsiteConfig.objects.create(
-                site_title="Wing Kong Property Management",
-                contact_email="info@wing-kong.com",
+                site_title="Horizon Property Management",
+                contact_email="info@horizon-properties.com",
                 contact_phone="+852 1234 5678",
                 address="Hong Kong",
                 deposit_amount=2500.00

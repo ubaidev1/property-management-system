@@ -59,7 +59,7 @@ def dashboard(request):
     ).select_related('booking__tenant', 'booking__room')
 
     context = {
-        'title': 'CRM Dashboard - Wing Kong Property Management',
+        'title': 'CRM Dashboard - Horizon Property Management',
         'empty_rooms': empty_rooms,
         'empty_rooms_count': empty_rooms.count(),
         'rent_owed_payments': rent_owed_payments,
@@ -524,7 +524,7 @@ def profit_loss_report(request):
         writer = csv.writer(response)
 
         # Header
-        writer.writerow(['Wing Kong Property Management - Profit & Loss Report'])
+        writer.writerow(['Horizon Property Management - Profit & Loss Report'])
         writer.writerow([f'Period: {start_date.strftime("%B %Y")}'])
         writer.writerow(['Generated on:', timezone.now().strftime('%Y-%m-%d %H:%M')])
         writer.writerow([])
@@ -620,7 +620,7 @@ def rent_increase_report(request):
         response['Content-Disposition'] = 'attachment; filename="rent_increase_report.csv"'
         writer = csv.writer(response)
 
-        writer.writerow(['Wing Kong Property Management - Rent Increase Report'])
+        writer.writerow(['Horizon Property Management - Rent Increase Report'])
         writer.writerow(['Generated on:', timezone.now().strftime('%Y-%m-%d %H:%M')])
         writer.writerow([])
 

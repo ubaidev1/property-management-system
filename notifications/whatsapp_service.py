@@ -18,7 +18,7 @@ class WhatsAppService:
             verification_code = contract.whatsapp_verification_code
 
             message = f"""
-🏠 *Wing Kong Property Management - Verification*
+🏠 *Horizon Property Management - Verification*
 
 Hello {tenant.full_name},
 
@@ -29,7 +29,7 @@ This code verifies your WhatsApp number for your tenancy agreement.
 Please enter this code on the contract signing page.
 
 Thank you,
-Wing Kong Property Management
+Horizon Property Management
             """
 
             # For now, we'll log instead of actually sending
@@ -76,7 +76,7 @@ Your tenancy agreement for Room {contract.booking.room.room_code} has been succe
 
 You can access your contract anytime through your tenant portal.
 
-Thank you for choosing Wing Kong Property Management!
+Thank you for choosing Horizon Property Management!
             """
 
             logger.info(f"Contract signed confirmation for {tenant.full_name}")

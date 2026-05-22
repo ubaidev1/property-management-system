@@ -194,11 +194,11 @@ USE_TZ = True
 
 
 JAZZMIN_SETTINGS = {
-    "site_title": "Wing Kong Property Admin",
-    "site_header": "Wing Kong Property",
-    "site_brand": "Wing Kong",
-    "welcome_sign": "Welcome to Wing Kong Admin",
-    "copyright": "Wing Kong © 2025",
+    "site_title": "Horizon Property Admin",
+    "site_header": "Horizon Property",
+    "site_brand": "Horizon",
+    "welcome_sign": "Welcome to Horizon Admin",
+    "copyright": "Horizon © 2025",
     "show_ui_builder": True,
 
     "icons": {

@@ -16,10 +16,10 @@ def create_sample_data():
 
     # 1. Create Properties
     property1, created = Property.objects.get_or_create(
-        name="Wing Kong Tower",
+        name="Horizon Tower",
         property_type="apartment",
         total_rooms=20,
-        address="123 Wing Kong Road, Central, Hong Kong"
+        address="123 Horizon Road, Central, Hong Kong"
     )
 
     property2, created = Property.objects.get_or_create(

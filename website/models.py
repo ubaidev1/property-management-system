@@ -4,9 +4,9 @@ import uuid
 
 class WebsiteConfig(models.Model):
     """Configuration for the website"""
-    site_title = models.CharField(max_length=200, default="Wing Kong Property Management")
+    site_title = models.CharField(max_length=200, default="Horizon Property Management")
     site_description = models.TextField(blank=True)
-    contact_email = models.EmailField(default="info@wing-kong.com")
+    contact_email = models.EmailField(default="info@horizon-properties.com")
     contact_phone = models.CharField(max_length=20, default="+852 1234 5678")
     address = models.TextField()
     facebook_url = models.URLField(blank=True)

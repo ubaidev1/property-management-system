@@ -55,9 +55,9 @@ class Migration(migrations.Migration):
             name='WebsiteConfig',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('site_title', models.CharField(default='Wing Kong Property Management', max_length=200)),
+                ('site_title', models.CharField(default='Horizon Property Management', max_length=200)),
                 ('site_description', models.TextField(blank=True)),
-                ('contact_email', models.EmailField(default='info@wing-kong.com', max_length=254)),
+                ('contact_email', models.EmailField(default='info@horizon-properties.com', max_length=254)),
                 ('contact_phone', models.CharField(default='+852 1234 5678', max_length=20)),
                 ('address', models.TextField()),
                 ('facebook_url', models.URLField(blank=True)),

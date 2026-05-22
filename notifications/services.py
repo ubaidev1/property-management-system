@@ -36,7 +36,7 @@ class EmailService:
                 'total_amount_due': total_amount_due,
                 'days_until_due': max(0, days_until_due),
                 'days_overdue': max(0, days_overdue),
-                'payment_url': f"https://wing-kong.com/payments/{payment.id}",
+                'payment_url': f"https://horizon-properties.com/payments/{payment.id}",
             }
 
             subject = f"Rent Reminder - {room.room_code}"
@@ -54,7 +54,7 @@ class EmailService:
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
                 # to=[tenant.user.email],
-                reply_to=['accounts@wing-kong.com']
+                reply_to=['accounts@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -84,8 +84,8 @@ class EmailService:
                 'contract_end_date': contract.end_date.strftime('%Y-%m-%d'),
                 'days_until_end': days_until_end,
                 'response_deadline': response_deadline,
-                'renew_url': f"https://wing-kong.com/contracts/{contract.id}/renew",
-                'move_out_url': f"https://wing-kong.com/contracts/{contract.id}/move-out",
+                'renew_url': f"https://horizon-properties.com/contracts/{contract.id}/renew",
+                'move_out_url': f"https://horizon-properties.com/contracts/{contract.id}/move-out",
             }
 
             subject = f"Contract Renewal Reminder - {room.room_code}"
@@ -99,7 +99,7 @@ class EmailService:
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
                 # to=[tenant.user.email],
-                reply_to=['leasing@wing-kong.com']
+                reply_to=['leasing@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -119,7 +119,7 @@ class EmailService:
                 'tenant_name': tenant.full_name,
             }
 
-            subject = "🎉 Happy Birthday from Wing Kong Properties!"
+            subject = "🎉 Happy Birthday from Horizon Properties!"
 
             html_content = render_to_string('emails/birthday_wish.html', context)
             text_content = strip_tags(html_content)
@@ -130,7 +130,7 @@ class EmailService:
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 # to=[tenant.user.email]
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['info@wing-kong.com']
+                reply_to=['info@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -181,7 +181,7 @@ class EmailService:
                 'days_overdue': days_overdue,
                 'due_date': payment.due_date.strftime('%Y-%m-%d'),
                 'invoice_date': today.strftime('%Y-%m-%d'),
-                'payment_url': f"https://wing-kong.com/payments/{payment.id}",
+                'payment_url': f"https://horizon-properties.com/payments/{payment.id}",
                 'is_court_notice': is_court_notice,
             }
 
@@ -202,7 +202,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['accounts@wing-kong.com']
+                reply_to=['accounts@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -239,7 +239,7 @@ class EmailService:
                 'proposed_rent': new_rent_amount or room.post_ad_price,
                 'contract_end_date': current_contract.end_date.strftime('%Y-%m-%d'),
                 'days_until_end': (current_contract.end_date - today).days,
-                'renewal_url': f"https://wing-kong.com/contracts/{current_contract.id}/renew",
+                'renewal_url': f"https://horizon-properties.com/contracts/{current_contract.id}/renew",
             }
 
             subject = f"Rent Increase Notice - {room.room_code}"
@@ -252,7 +252,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['leasing@wing-kong.com']
+                reply_to=['leasing@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -279,8 +279,8 @@ class EmailService:
                 'contract_end_date': contract.end_date.strftime('%Y-%m-%d'),
                 'days_until_end': contract.days_until_expiry,
                 'renewal_deadline': (contract.end_date - timedelta(days=7)).strftime('%Y-%m-%d'),
-                'renewal_url': f"https://wing-kong.com/contracts/{contract.id}/renew",
-                'move_out_url': f"https://wing-kong.com/contracts/{contract.id}/move-out",
+                'renewal_url': f"https://horizon-properties.com/contracts/{contract.id}/renew",
+                'move_out_url': f"https://horizon-properties.com/contracts/{contract.id}/move-out",
             }
 
             subject = f"Contract Renewal Reminder - {room.room_code}"
@@ -293,7 +293,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['leasing@wing-kong.com']
+                reply_to=['leasing@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -317,8 +317,8 @@ class EmailService:
                 'room_code': room.room_code,
                 'contract_end_date': contract.end_date.strftime('%Y-%m-%d'),
                 'days_until_end': contract.days_until_expiry,
-                'move_out_checklist_url': f"https://wing-kong.com/move-out/checklist",
-                'deposit_refund_info_url': f"https://wing-kong.com/deposit-refund-info",
+                'move_out_checklist_url': f"https://horizon-properties.com/move-out/checklist",
+                'deposit_refund_info_url': f"https://horizon-properties.com/deposit-refund-info",
             }
 
             subject = f"Move Out Reminder - {room.room_code}"
@@ -331,7 +331,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['operations@wing-kong.com']
+                reply_to=['operations@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -371,7 +371,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['operations@wing-kong.com']
+                reply_to=['operations@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -399,8 +399,8 @@ class EmailService:
                 'amount_due': payment.amount,
                 'due_date': payment.due_date.strftime('%Y-%m-%d'),
                 'bill_period': f"{utility_bill.bill_date} to {utility_bill.due_date}",
-                'payment_url': f"https://wing-kong.com/payments/{payment.id}",
-                'utility_bill_url': f"https://wing-kong.com/utilities/{utility_bill.id}",
+                'payment_url': f"https://horizon-properties.com/payments/{payment.id}",
+                'utility_bill_url': f"https://horizon-properties.com/utilities/{utility_bill.id}",
             }
 
             subject = f"Utility Bill - {utility_bill.get_bill_type_display()} - {room.room_code}"
@@ -413,7 +413,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['utilities@wing-kong.com']
+                reply_to=['utilities@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -441,7 +441,7 @@ class EmailService:
                 'amount_due': payment.amount,
                 'original_due_date': payment.due_date.strftime('%Y-%m-%d'),
                 'days_overdue': days_overdue,
-                'payment_url': f"https://wing-kong.com/payments/{payment.id}",
+                'payment_url': f"https://horizon-properties.com/payments/{payment.id}",
             }
 
             if days_overdue > 7:
@@ -457,7 +457,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['utilities@wing-kong.com']
+                reply_to=['utilities@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -485,7 +485,7 @@ class EmailService:
                 'update_message': message,
                 'current_status': ticket.get_status_display(),
                 'priority': ticket.get_priority_display(),
-                'ticket_url': f"https://wing-kong.com/maintenance/{ticket.id}",
+                'ticket_url': f"https://horizon-properties.com/maintenance/{ticket.id}",
             }
 
             subject = f"Maintenance Update - {ticket.ticket_number} - {room.room_code}"
@@ -498,7 +498,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['maintenance@wing-kong.com']
+                reply_to=['maintenance@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -527,7 +527,7 @@ class EmailService:
                 'room_code': room.room_code,
                 'days_overdue': (timezone.now().date() - ticket.estimated_completion_date).days,
                 'days_open': ticket.days_open,
-                'ticket_url': f"https://wing-kong.com/crm/maintenance/{ticket.id}",
+                'ticket_url': f"https://horizon-properties.com/crm/maintenance/{ticket.id}",
             }
 
             subject = f"OVERDUE: Maintenance Ticket {ticket.ticket_number} - {room.room_code}"
@@ -540,7 +540,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[staff.email],
-                reply_to=['maintenance@wing-kong.com']
+                reply_to=['maintenance@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -564,7 +564,7 @@ class EmailService:
                 'days_open': ticket.days_open,
                 'priority': ticket.get_priority_display(),
                 'assigned_staff': ticket.assigned_staff.get_full_name() if ticket.assigned_staff else 'Unassigned',
-                'ticket_url': f"https://wing-kong.com/crm/maintenance/{ticket.id}",
+                'ticket_url': f"https://horizon-properties.com/crm/maintenance/{ticket.id}",
             }
 
             subject = f"ESCALATION REQUIRED: Urgent Maintenance Ticket {ticket.ticket_number}"
@@ -578,7 +578,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[settings.MANAGEMENT_EMAIL, settings.TO_EMAIL],
-                reply_to=['maintenance@wing-kong.com']
+                reply_to=['maintenance@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -606,7 +606,7 @@ class EmailService:
                 'end_date': contract.end_date.strftime('%Y-%m-%d'),
                 'monthly_rent': contract.monthly_rent,
                 'security_deposit': contract.security_deposit,
-                'signing_url': f"https://wing-kong.com/contracts/{contract.id}/sign",
+                'signing_url': f"https://horizon-properties.com/contracts/{contract.id}/sign",
                 'email_verification_code': contract.email_verification_code,
             }
 
@@ -620,7 +620,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['contracts@wing-kong.com']
+                reply_to=['contracts@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -650,8 +650,8 @@ class EmailService:
                 'start_date': contract.start_date.strftime('%Y-%m-%d'),
                 'end_date': contract.end_date.strftime('%Y-%m-%d'),
                 'monthly_rent': contract.monthly_rent,
-                'contract_url': f"https://wing-kong.com/contracts/{contract.id}/view",
-                'tenant_portal_url': "https://wing-kong.com/tenant",
+                'contract_url': f"https://horizon-properties.com/contracts/{contract.id}/view",
+                'tenant_portal_url': "https://horizon-properties.com/tenant",
             }
 
             subject = f"Tenancy Agreement Executed - Room {room.room_code}"
@@ -664,7 +664,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['contracts@wing-kong.com']
+                reply_to=['contracts@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -688,9 +688,9 @@ class EmailService:
                 'room_code': room.room_code,
                 'move_out_date': booking.move_out_date.strftime('%Y-%m-%d'),
                 'days_until_move_out': (booking.move_out_date - timezone.now().date()).days,
-                'photo_upload_url': f"https://wing-kong.com/bookings/{booking.id}/move-out",
-                'cleaning_guidelines_url': "https://wing-kong.com/cleaning-guidelines",
-                'deposit_refund_policy_url': "https://wing-kong.com/deposit-policy",
+                'photo_upload_url': f"https://horizon-properties.com/bookings/{booking.id}/move-out",
+                'cleaning_guidelines_url': "https://horizon-properties.com/cleaning-guidelines",
+                'deposit_refund_policy_url': "https://horizon-properties.com/deposit-policy",
             }
 
             subject = f"Move Out Reminder - Photo Upload Required - {room.room_code}"
@@ -703,7 +703,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['moveout@wing-kong.com']
+                reply_to=['moveout@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -744,7 +744,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['moveout@wing-kong.com']
+                reply_to=['moveout@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -769,7 +769,7 @@ class EmailService:
                 'refund_amount': booking.refund_amount,
                 'refund_date': booking.refund_issued_date.strftime('%Y-%m-%d'),
                 'payment_method': 'Bank Transfer',  # Would come from tenant's payment info
-                'receipt_url': f"https://wing-kong.com/bookings/{booking.id}/refund-receipt",
+                'receipt_url': f"https://horizon-properties.com/bookings/{booking.id}/refund-receipt",
             }
 
             subject = f"Refund Processed - HK$ {booking.refund_amount} - {room.room_code}"
@@ -782,7 +782,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['accounts@wing-kong.com']
+                reply_to=['accounts@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -810,7 +810,7 @@ class EmailService:
                 'payment_type': payment.get_payment_type_display(),
                 'amount': payment.amount,
                 'payment_method': payment.get_payment_method_display(),
-                'receipt_url': f"https://wing-kong.com/payments/{payment.id}/receipt",
+                'receipt_url': f"https://horizon-properties.com/payments/{payment.id}/receipt",
             }
 
             subject = f"Payment Receipt - {payment.receipt_number} - {room.room_code}"
@@ -823,7 +823,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['accounts@wing-kong.com']
+                reply_to=['accounts@horizon-properties.com']
             )
 
             # Attach PDF receipt if available
@@ -852,7 +852,7 @@ class EmailService:
                 'description': ticket.description,
                 'priority': ticket.get_priority_display(),
                 'reported_date': ticket.reported_date.strftime('%Y-%m-%d %H:%M'),
-                'ticket_url': f"https://wing-kong.com/crm/maintenance/{ticket.id}",
+                'ticket_url': f"https://horizon-properties.com/crm/maintenance/{ticket.id}",
             }
 
             subject = f"New Maintenance Request - {ticket.ticket_number} - {ticket.room.room_code}"
@@ -865,7 +865,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[settings.MAINTENANCE_EMAIL, settings.TO_EMAIL],
-                reply_to=[ticket.tenant.user.email] if ticket.tenant.user else ['noreply@wing-kong.com']
+                reply_to=[ticket.tenant.user.email] if ticket.tenant.user else ['noreply@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -892,7 +892,7 @@ class EmailService:
                 'amount': payment.amount,
                 'payment_date': payment.payment_date.strftime('%Y-%m-%d'),
                 'receipt_number': payment.receipt_number,
-                'verification_url': f"https://wing-kong.com/crm/payments/{payment.id}/proof",
+                'verification_url': f"https://horizon-properties.com/crm/payments/{payment.id}/proof",
             }
 
             subject = f"Payment Proof Uploaded - {payment.receipt_number} - {room.room_code}"
@@ -905,7 +905,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[settings.ACCOUNTS_EMAIL, settings.TO_EMAIL],
-                reply_to=['noreply@wing-kong.com']
+                reply_to=['noreply@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -931,7 +931,7 @@ class EmailService:
                 'payment_type': payment.get_payment_type_display(),
                 'receipt_number': payment.receipt_number,
                 'verified_date': payment.proof_verified_date.strftime('%Y-%m-%d'),
-                'receipt_url': f"https://wing-kong.com/payments/{payment.id}/receipt",
+                'receipt_url': f"https://horizon-properties.com/payments/{payment.id}/receipt",
             }
 
             subject = f"Payment Verified - {payment.receipt_number} - {room.room_code}"
@@ -944,7 +944,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['accounts@wing-kong.com']
+                reply_to=['accounts@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -970,7 +970,7 @@ class EmailService:
                 'payment_type': payment.get_payment_type_display(),
                 'receipt_number': payment.receipt_number,
                 'rejection_reason': rejection_reason,
-                'upload_url': f"https://wing-kong.com/payments/{payment.id}/upload-proof",
+                'upload_url': f"https://horizon-properties.com/payments/{payment.id}/upload-proof",
             }
 
             subject = f"Payment Proof Rejected - {payment.receipt_number} - {room.room_code}"
@@ -983,7 +983,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['accounts@wing-kong.com']
+                reply_to=['accounts@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -1009,7 +1009,7 @@ class EmailService:
                 'payment_type': payment.get_payment_type_display(),
                 'receipt_number': payment.receipt_number,
                 'clarification_request': clarification_request,
-                'upload_url': f"https://wing-kong.com/payments/{payment.id}/upload-proof",
+                'upload_url': f"https://horizon-properties.com/payments/{payment.id}/upload-proof",
             }
 
             subject = f"Clarification Needed - Payment Proof - {payment.receipt_number}"
@@ -1022,7 +1022,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['accounts@wing-kong.com']
+                reply_to=['accounts@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -1053,11 +1053,11 @@ class EmailService:
                 'deposit_paid': booking.deposit_paid,
                 'total_amount': booking.total_rent_amount,
                 'booking_id': booking.id,
-                'tenant_portal_url': 'https://wing-kong.com/tenant/dashboard/',
-                'next_steps_url': 'https://wing-kong.com/tenant/next-steps/',
+                'tenant_portal_url': 'https://horizon-properties.com/tenant/dashboard/',
+                'next_steps_url': 'https://horizon-properties.com/tenant/next-steps/',
             }
 
-            subject = f"Booking Confirmed - Room {room.room_code} - Wing Kong Properties"
+            subject = f"Booking Confirmed - Room {room.room_code} - Horizon Properties"
 
             html_content = render_to_string('emails/booking_confirmation.html', context)
             text_content = strip_tags(html_content)
@@ -1067,7 +1067,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[tenant.user.email] if tenant.user and tenant.user.email else [settings.TO_EMAIL],
-                reply_to=['bookings@wing-kong.com']
+                reply_to=['bookings@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()
@@ -1092,7 +1092,7 @@ class EmailService:
                 'message': inquiry.message,
                 'preferred_contact': inquiry.get_preferred_contact_method_display(),
                 'room_code': inquiry.room_code,
-                'inquiry_url': f"https://wing-kong.com/crm/inquiries/{inquiry.id}/",
+                'inquiry_url': f"https://horizon-properties.com/crm/inquiries/{inquiry.id}/",
             }
 
             subject = f"New Website Inquiry: {inquiry.get_inquiry_type_display()}"
@@ -1130,7 +1130,7 @@ class EmailService:
                 'job_type': application.get_job_type_display(),
                 'available_from': application.available_from.strftime('%Y-%m-%d'),
                 'expected_salary': application.expected_salary,
-                'application_url': f"https://wing-kong.com/crm/job-applications/{application.id}/",
+                'application_url': f"https://horizon-properties.com/crm/job-applications/{application.id}/",
             }
 
             subject = f"New Job Application: {application.desired_position}"
@@ -1183,7 +1183,7 @@ class EmailService:
                 body=text_content,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[settings.TO_EMAIL],
-                reply_to=['operations@wing-kong.com']
+                reply_to=['operations@horizon-properties.com']
             )
             email.attach_alternative(html_content, "text/html")
             email.send()

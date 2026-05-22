@@ -136,7 +136,7 @@ def send_birthday_wishes():
                 tenant=tenant,
                 notification_type='birthday_wish',
                 status='sent' if success else 'failed',
-                subject='Happy Birthday from Wing Kong Properties!',
+                subject='Happy Birthday from Horizon Properties!',
                 sent_at=timezone.now() if success else None
             )
         except Exception as e:
@@ -631,7 +631,7 @@ def send_test_email():
     print("INN")
     try:
         send_mail(
-            'Test Email from Wing Kong CRM',
+            'Test Email from Horizon CRM',
             'This is a test email to verify your email configuration.',
             'ubaidafzal022@gmail.com',
             ['hmadafzal00@gmail.com'],
