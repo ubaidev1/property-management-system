@@ -13,5 +13,5 @@ db.sqlite3
 celerybeat-schedule
 properties.xlsx
 pytest.ini
-__pycache__/
-*.pyc
+
+media
